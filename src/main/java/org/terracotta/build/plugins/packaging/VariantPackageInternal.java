@@ -23,12 +23,12 @@ import static org.terracotta.build.PluginUtils.capitalize;
 public abstract class VariantPackageInternal extends PackageInternal implements VariantPackage, CustomCapabilitiesInternal {
 
   @Override
-  protected String camelName(String base) {
+  public String camelName(String base) {
     return getName() + capitalize(base);
   }
 
   @Override
-  protected String kebabName(String base) {
+  public String kebabName(String base) {
     if (base.isEmpty()) {
       return getName();
     } else {
