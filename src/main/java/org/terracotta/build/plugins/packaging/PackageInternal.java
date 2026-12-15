@@ -257,7 +257,7 @@ public abstract class PackageInternal implements Package {
         .setDescription(description("Implementation dependencies for {0} package contents."))
     );
 
-    NamedDomainObjectProvider<ResolvableConfiguration> contentsRuntimeClasspath = configurations.resolvable(camelName(CONTENTS_RUNTIME_CLASSPATH_CONFIGURATION_NAME), c -> {
+    NamedDomainObjectProvider<ResolvableConfiguration> contentsRuntimeClasspath = configurations.resolvable(getPackageContentsRuntimeClasspathConfigurationName(), c -> {
       c.extendsFrom(contents.get());
       c.setDescription(description("Runtime classpath of {0} package contents."));
       c.attributes(attr -> attr.attributeProvider(TARGET_JVM_VERSION_ATTRIBUTE, javaCompileVersion));
@@ -496,9 +496,9 @@ public abstract class PackageInternal implements Package {
     });
   }
 
-  protected abstract String camelName(String base);
+  public abstract String camelName(String base);
 
-  protected abstract String kebabName(String base);
+  public abstract String kebabName(String base);
 
   protected abstract String description(String template);
 
@@ -520,6 +520,10 @@ public abstract class PackageInternal implements Package {
 
   public String getPackagedRuntimeClasspathConfigurationName() {
     return camelName(PACKAGED_RUNTIME_CLASSPATH_CONFIGURATION_NAME);
+  }
+
+  public String getPackageContentsRuntimeClasspathConfigurationName() {
+    return camelName(CONTENTS_RUNTIME_CLASSPATH_CONFIGURATION_NAME);
   }
 
   interface JavadocInternal extends Javadoc {
